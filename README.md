@@ -12,10 +12,6 @@ I am currently a third-year Computer Science student with a strong interest in W
 <a href="https://haiertool.vercel.app/">hairtool</a>,
 allowing you to convert your link into Qr Code, Using background-remover. Also some more new coming soon!
   </li>
-  <li>
-<a href="[https://haiertool.vercel.app/](https://haierui.trylimhai.site/)">haierui</a>,
-An UI components, 
-  </li>
 </ul>
 <!--
 **Limhai12-OB/Limhai12-OB** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
