@@ -1,28 +1,35 @@
-# Hi, I'm Limhai 👋
+<p align="center">
+  <img src="./assets/cover.png" width="100%" alt="Limhai’s 2026 GitHub Wrapped. I’m Limhai, a third-year Computer Science student interested in web development.">
+</p>
 
-Third-year Computer Science student into web development.
+<p align="center">
+  <a href="https://www.linkedin.com/in/try-limhai-155900342/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Limhai12-OB">GitHub</a> &nbsp;·&nbsp;
+  <a href="mailto:trylimhai@gmail.com">Email</a> &nbsp;·&nbsp;
+  <a href="https://www.facebook.com/share/187yhe7Kte/?mibextid=wwXIfr">Facebook</a>
+</p>
 
-[LinkedIn](https://www.linkedin.com/in/try-limhai-155900342/) · [GitHub](https://github.com/Limhai12-OB) · [Email](mailto:trylimhai@gmail.com) · [Facebook](https://www.facebook.com/share/187yhe7Kte/?mibextid=wwXIfr)
+<p align="center">
+  <img src="./assets/activity.png" width="100%" alt="Jan 1 through Dec 20, 2026. 625 contributions. Longest streak in this period: 8 days. 6 stars across 49 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 7, Other 7.">
+</p>
 
 <!-- WRAPPED:START -->
-## 2026 on GitHub
+<details>
+<summary>View these stats as text</summary>
 
 | Contributions | Longest streak | Best month | Top weekday | Stars | Public repos |
 | :-: | :-: | :-: | :-: | :-: | :-: |
 | **625** | **8 days**<br><sub>Nov 25 – Dec 02</sub> | **Dec**<br><sub>254 contributions</sub> | **Sunday**<br><sub>183 contributions</sub> | **6** | **49** |
 
-**Contributions by month**
-
 | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | 5 | 6 | 43 | 28 | 23 | 0 | 1 | 41 | 52 | 47 | 125 | 254 |
 
-**Languages across my repos:** TypeScript (12) · Java (11) · JavaScript (10) · Python (7) · Swift (2) · Other (5)
+**Languages across my repos:** TypeScript (12) · Java (11) · JavaScript (10) · Python (7) · Other (7)
 
 <sub>Jan 1 – Dec 20, 2026 · pulled from my public GitHub activity, updated daily.</sub>
+</details>
 <!-- WRAPPED:END -->
-
-## Projects
 
 ### [HaierUI ↗](https://haierui.vercel.app/) · [Source](https://github.com/Limhai12-OB/haierui)
 
