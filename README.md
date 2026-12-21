@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/activity.png" width="100%" alt="Jan 1 through Dec 20, 2026. 625 contributions. Longest streak in this period: 8 days. 6 stars across 49 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 7, Other 7.">
+  <img src="./assets/activity.png" width="100%" alt="Jan 1 through Dec 20, 2026. 625 contributions. Longest streak in this period: 8 days. 6 stars across 50 public repositories. Primary languages: Java 12, TypeScript 11, JavaScript 10, Python 7, Other 7.">
 </p>
 
 <!-- WRAPPED:START -->
@@ -19,13 +19,13 @@
 
 | Contributions | Longest streak | Best month | Top weekday | Stars | Public repos |
 | :-: | :-: | :-: | :-: | :-: | :-: |
-| **625** | **8 days**<br><sub>Nov 25 – Dec 02</sub> | **Dec**<br><sub>254 contributions</sub> | **Sunday**<br><sub>183 contributions</sub> | **6** | **49** |
+| **625** | **8 days**<br><sub>Nov 25 – Dec 02</sub> | **Dec**<br><sub>254 contributions</sub> | **Sunday**<br><sub>183 contributions</sub> | **6** | **50** |
 
 | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | 5 | 6 | 43 | 28 | 23 | 0 | 1 | 41 | 52 | 47 | 125 | 254 |
 
-**Languages across my repos:** TypeScript (12) · Java (11) · JavaScript (10) · Python (7) · Other (7)
+**Languages across my repos:** Java (12) · TypeScript (11) · JavaScript (10) · Python (7) · Other (7)
 
 <sub>Jan 1 – Dec 20, 2026 · pulled from my public GitHub activity, updated daily.</sub>
 </details>
