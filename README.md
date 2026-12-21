@@ -1,29 +1,22 @@
-Hello, I'm Limhai
+<p align="center">
+  <img src="./assets/cover.png" width="100%" alt="Limhai’s 2026 GitHub Wrapped. I’m Limhai, a third-year Computer Science student interested in web development.">
+</p>
 
-<a href="https://www.linkedin.com/in/try-limhai-155900342/"> <img src="https://img.shields.io/badge/LinkedIn-0072B1?style=for-the-badge&logo=linkedin&logoColor=white" /> </a> <a href="https://github.com/Limhai12-OB"> <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /> </a> <a href="trylimhai@gmail.com"> <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" /> </a> <a href="https://www.facebook.com/share/187yhe7Kte/?mibextid=wwXIfr"> <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" /> </a>
+<p align="center">
+  <a href="https://www.linkedin.com/in/try-limhai-155900342/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Limhai12-OB">GitHub</a> &nbsp;·&nbsp;
+  <a href="mailto:trylimhai@gmail.com">Email</a> &nbsp;·&nbsp;
+  <a href="https://www.facebook.com/share/187yhe7Kte/?mibextid=wwXIfr">Facebook</a>
+</p>
 
-[Brief Introduction]
+<p align="center">
+  <img src="./assets/activity.png" width="100%" alt="Jan 1 through Dec 20, 2026. 625 contributions. Longest streak in this period: 8 days. 6 stars across 49 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 6, Other 7.">
+</p>
 
-I am currently a third-year Computer Science student with a strong interest in Web Development.
+### [HaierUI ↗](https://haierui.vercel.app/) · [Source](https://github.com/Limhai12-OB/haierui)
 
-{Project}
-<ul>
-  <li>
-<a href="https://haiertool.vercel.app/">hairtool</a>,
-allowing you to convert your link into Qr Code, Using background-remover. Also some more new coming soon!
-  </li>
-</ul>
-<!--
-**Limhai12-OB/Limhai12-OB** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Browse animated React components and copy them into your Next.js project. Built with Tailwind CSS and Motion.
 
-Here are some ideas to get you started:
+### [CodeAtlas ↗](https://github.com/Limhai12-OB/CodeAtlas)
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+Explore a Java or Spring Boot codebase as an interactive map. Follow a connection between classes to the exact line of code behind it.
