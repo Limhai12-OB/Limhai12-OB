@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/activity.png" width="100%" alt="Jan 1 through Dec 20, 2026. 625 contributions. Longest streak in this period: 8 days. 6 stars across 49 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 6, Other 7.">
+  <img src="./assets/activity.png" width="100%" alt="Jan 1 through Dec 20, 2026. 625 contributions. Longest streak in this period: 8 days. 6 stars across 49 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 7, Other 7.">
 </p>
 
 ### [HaierUI ↗](https://haierui.vercel.app/) · [Source](https://github.com/Limhai12-OB/haierui)
