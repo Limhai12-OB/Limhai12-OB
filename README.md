@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="./assets/cover.png" width="100%" alt="Limhai’s 2026 GitHub Wrapped. I’m Limhai, a third-year Computer Science student interested in web development.">
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/cover-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/cover-light.svg">
+  <img src="./assets/cover-dark.svg" width="100%" alt="Limhai’s 2026 GitHub Wrapped.">
+</picture>
 </p>
 
 <p align="center">
@@ -10,7 +14,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/activity.png" width="100%" alt="Jan 1 through Dec 21, 2026. 648 contributions. Longest streak in this period: 8 days. 6 stars across 50 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 7, Other 7.">
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg">
+  <img src="./assets/activity-dark.svg" width="100%" alt="Jan 1 through Dec 22, 2026. 658 contributions. Longest streak in this period: 8 days. 6 stars across 50 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 7, Other 7.">
+</picture>
 </p>
 
 <!-- WRAPPED:START -->
@@ -19,15 +27,15 @@
 
 | Contributions | Longest streak | Best month | Top weekday | Stars | Public repos |
 | :-: | :-: | :-: | :-: | :-: | :-: |
-| **648** | **8 days**<br><sub>Nov 25 – Dec 02</sub> | **Dec**<br><sub>277 contributions</sub> | **Sunday**<br><sub>183 contributions</sub> | **6** | **50** |
+| **658** | **8 days**<br><sub>Nov 25 – Dec 02</sub> | **Dec**<br><sub>287 contributions</sub> | **Sunday**<br><sub>183 contributions</sub> | **6** | **50** |
 
 | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| 5 | 6 | 43 | 28 | 23 | 0 | 1 | 41 | 52 | 47 | 125 | 277 |
+| 5 | 6 | 43 | 28 | 23 | 0 | 1 | 41 | 52 | 47 | 125 | 287 |
 
 **Languages across my repos:** TypeScript (12) · Java (11) · JavaScript (10) · Python (7) · Other (7)
 
-<sub>Jan 1 – Dec 21, 2026 · pulled from my public GitHub activity, updated daily.</sub>
+<sub>Jan 1 – Dec 22, 2026 · pulled from my public GitHub activity, refreshed automatically.</sub>
 </details>
 <!-- WRAPPED:END -->
 
