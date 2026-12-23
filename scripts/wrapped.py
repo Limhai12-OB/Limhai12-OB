@@ -5,33 +5,50 @@ import calendar
 import html
 import json
 import re
+import os
+import time
+from urllib.error import HTTPError, URLError
 from collections import Counter
 from pathlib import Path
 from urllib.request import urlopen, Request
-from PIL import Image, ImageDraw, ImageFont
 
 
-def fetch(url):
-    with urlopen(
-        Request(url, headers={"User-Agent": "Limhai12-OB-profile"}), timeout=30
-    ) as response:
-        return response.read().decode()
+
+def fetch(url, payload=None):
+    token = os.environ.get("PROFILE_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    headers = {"User-Agent": "Limhai12-OB-profile", "Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    if payload:
+        headers["Content-Type"] = "application/json"
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url, data=json.dumps(payload).encode() if payload else None,
+                                 headers=headers), timeout=30) as response:
+                return json.load(response)
+        except (HTTPError, URLError, TimeoutError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
 
 
-# Use complete days so a partial day cannot distort the streak.
 until = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
 first = until.replace(month=1, day=1)
-s = fetch("https://github.com/users/Limhai12-OB/contributions")
-counts = dict(
-    re.findall(
-        r'for="(contribution-day-component-[\d-]+)"[^>]*>(No|[\d,]+) contributions? on',
-        s,
-    )
-)
-dates = {
-    dt.date.fromisoformat(date): key
-    for date, key in re.findall(r'data-date="([^"]+)" id="([^"]+)"', s)
-}
+query = """query($login:String!, $from:DateTime!, $to:DateTime!) {
+  user(login:$login) {
+    contributionsCollection(from:$from,to:$to) {
+      contributionCalendar { weeks { contributionDays { date contributionCount } } }
+    }
+  }
+}"""
+result = fetch("https://api.github.com/graphql", {"query": query, "variables": {
+    "login": "Limhai12-OB", "from": first.isoformat() + "T00:00:00Z",
+    "to": until.isoformat() + "T23:59:59Z"}})
+if result.get("errors"):
+    raise ValueError("GitHub GraphQL contribution query failed")
+weeks = result["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+counts = {dt.date.fromisoformat(d["date"]): d["contributionCount"]
+          for w in weeks for d in w["contributionDays"]}
 months = Counter()
 week = Counter()
 longest = run = 0
@@ -39,7 +56,7 @@ span = "NO STREAK YET"
 for offset in range((until - first).days + 1):
     d = first + dt.timedelta(days=offset)
     # Abort on missing dates or changed markup, preserving the last good cards.
-    n = int(counts[dates[d]].replace("No", "0").replace(",", ""))
+    n = counts[d]
     months[d.month] += n
     week[d.strftime("%a")] += n
     run = run + 1 if n else 0
@@ -52,7 +69,7 @@ weekday, frequency = week.most_common(1)[0]
 repos = {}
 page = 1
 while True:
-    batch = json.loads(
+    batch = (
         fetch(
             "https://api.github.com/users/Limhai12-OB/repos?per_page=100"
             + (f"&page={page}" if page > 1 else "")
@@ -73,146 +90,76 @@ other = classified - sum(n for _, n in top)
 if other:
     top.append(("Other", other))
 print(until, total, longest, stars, top)
-S = 3
-bg = "#101112"
-white = "#fafaf6"
-lime = "#deff26"
-pink = "#ff69a5"
-blue = "#2514f5"
-purple = "#c7baff"
-orange = "#ff6028"
-
-
-def start(h):
-    global im, g
-    im = Image.new("RGB", (1000 * S, h * S), bg)
-    g = ImageDraw.Draw(im)
-
-
-def box(x, y, w, h, r, c):
-    g.rounded_rectangle(tuple(i * S for i in (x, y, x + w, y + h)), r * S, fill=c)
-
-
-def label(x, y, t, size, c=bg, bold=820, tracking=-0.04, mono=False):
-    f = ImageFont.truetype(
-        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
-        if mono
-        else "scripts/inter.ttf",
-        round(size * S),
-    )
-    if not mono:
-        f.set_variation_by_axes([32, bold])
-    for ch in t:
-        g.text((round(x * S), y * S), ch, font=f, fill=c, anchor="ls")
-        x += f.getlength(ch) / S + tracking * size
-
-
-def tag(x, y, t, c=bg, size=18):
-    label(x, y, t, size, c, tracking=0.04, mono=True)
-
-
-def rail(n):
-    for i in range(5):
-        box(30 + i * 190, 24, 180, 6, 3, white if i < n else "#47484a")
-
-
-def star(x, y, r, c):
-    pts = []
-    for a, b in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
-        for i in range(51):
-            t = i / 50
-            u = r * (1 - t) ** 2
-            v = r * t * t
-            pts.append(((x + a * u - b * v) * S, (y + b * u + a * v) * S))
-    g.polygon(pts, c)
-
-
-def save(name):
-    im.resize((2000, im.height * 2 // 3), Image.Resampling.LANCZOS).save(
-        "assets/" + name + ".png"
-    )
-
-
-start(538)
-rail(1)
-tag(46, 99, "GITHUB WRAPPED  /  @LIMHAI12-OB", lime, 20)
-for i, t in enumerate(["Limhai’s", str(until.year), "Wrapped"]):
-    label(40, 220 + i * 109, t, 125, lime if i == 1 else white, 850, -0.045)
-label(46, 500, "Third-year CS student into web development.", 27, white, 590, -0.015)
-box(668, 60, 302, 302, 151, lime)
-g.pieslice((790 * S, 323 * S, 1150 * S, 683 * S), 180, 270, pink)
-box(939, 472, 31, 31, 0, bg)
-box(908, 441, 62, 62, 31, pink)
-tile = Image.new("RGBA", (210 * S, 210 * S))
-ImageDraw.Draw(tile).rounded_rectangle(
-    (30 * S, 30 * S, 180 * S, 180 * S), 24 * S, fill=blue
-)
-im.paste(
-    (rot := tile.rotate(14, resample=Image.Resampling.BICUBIC)), (567 * S, 280 * S), rot
-)
-star(901, 337, 47, white)
-save("cover")
-start(875)
-rail(2)
-box(30, 58, 588, 335, 34, lime)
-box(634, 58, 336, 335, 34, pink)
-tag(60, 108, "CONTRIBUTIONS")
-label(53, 239, str(total), min(149, 850 / len(str(total))))
-for i, letter in enumerate("JFMAMJJASOND"):
-    x = 59 + i * 44.7
-    h = 6 + months[i + 1] * 99 / max(peak, 1)
-    if months[i + 1]:
-        box(x, 339 - h, 34, h, 5, bg if i + 1 == best else "#a3bd15")
-    tag(x + 12, 368, letter, size=16)
-tag(665, 108, "LONGEST STREAK")
-label(658, 243, str(longest), min(149, 420 / len(str(longest))))
-label(666, 284, "day" if longest == 1 else "days in a row", 33, bold=650)
-tag(666, 362, span, size=17)
-
-
-def contributions(n):
-    return f"{n} CONTRIBUTION" + ("S" if n != 1 else "")
-
-
-for i, (c, title, v, sub) in enumerate(
-    [
-        (
-            purple,
-            "BEST MONTH",
-            calendar.month_abbr[best] if total else "—",
-            contributions(peak),
-        ),
-        (orange, "TOP WEEKDAY", weekday if total else "—", contributions(frequency)),
-        (blue, "STARS", str(stars), f"{len(repos)} PUBLIC REPOS"),
-    ]
-):
-    x = 30 + i * 319
-    ink = white if i == 2 else bg
-    box(x, 409, 302, 239, 32, c)
-    tag(x + 28, 456, title, ink)
-    label(x + 24, 572, v, min(104, 370 / len(v)), ink)
-    tag(x + 28, 618, sub, ink, 16)
-star(913, 461, 31, lime)
-tag(32, 713, "PRIMARY LANGUAGES BY REPOSITORY", white)
-leader = top[0][0] if top else "—"
-label(680, 715, leader, min(44, 410 / len(leader)), white)
-x = 30
+# Native SVG rendering: no raster images or external fonts.
+bg, white, lime, pink, blue, purple, orange = (
+    "#101112", "#fafaf6", "#deff26", "#ff69a5", "#2514f5", "#c7baff", "#ff6028")
 legend = [f"{name} {n}" for name, n in top]
-units = [len(t) + 4 for t in legend]
-left = 30
-for (name, n), t, u, c in zip(
-    top, legend, units, [lime, pink, purple, orange, "#b8bcc5"]
-):
-    width = n * (940 - 5 * (len(top) - 1)) / classified
-    box(x, 741, width, 27, min(6, width / 2), c)
-    x += width + 5
-    space = 940 * u / sum(units)
-    box(left, 796, 13, 13, 6, c)
-    label(left + 22, 810, t, min(21, (space - 27) / (0.61 * len(t))), white, 600, -0.01)
-    left += space
-tag(32, 853, until.strftime("JAN 01 – %b %d, %Y").upper(), "#b8bcc5", 15)
-tag(600, 853, f"{classified} REPOS WITH A DETECTED LANGUAGE", "#b8bcc5", 15)
-save("activity")
+
+
+def render(theme):
+    global bg, white
+    bg, white = ("#101112", "#fafaf6") if theme == "dark" else ("#f4f4ef", "#171717")
+    ink = "#101112"
+    parts = []
+    def rect(x,y,w,h,c,r=20):
+        parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}"/>')
+    def label(x,y,t,size=24,c=ink,weight=700):
+        parts.append(f'<text x="{x}" y="{y}" fill="{c}" font-size="{size}" font-weight="{weight}">{html.escape(str(t))}</text>')
+    def save(name,h):
+        Path("assets").mkdir(exist_ok=True)
+        Path(f"assets/{name}-{theme}.svg").write_text(
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {h}" font-family="Arial, sans-serif">' +
+            "".join(parts) + "</svg>\n")
+        parts.clear()
+    rect(0,0,1000,380,bg,28)
+    label(40,65,"GITHUB WRAPPED / @LIMHAI12-OB",24,white)
+    label(40,165,"Limhai’s",90,white)
+    label(40,270,f"{until.year} Wrapped",90,white)
+    label(40,335,"Computer Science student · Web development",25,white)
+    rect(820,45,140,140,lime,70)
+    save("cover",380)
+    rect(0,0,1000,850,bg,28)
+    rect(30,30,590,330,lime)
+    rect(640,30,330,330,pink)
+    label(55,75,"CONTRIBUTIONS")
+    label(55,185,f"{total:,}",100)
+    for i in range(12):
+        h = 100 * months[i+1] / max(peak,1)
+        if h: rect(55+i*45,310-h,32,h,ink,4)
+        label(55+i*45,340,calendar.month_abbr[i+1],15)
+    label(665,75,"LONGEST STREAK")
+    label(665,185,longest,100)
+    label(665,230,span,19)
+    label(665,285,f"Current: {run} days",24)
+    for i,(color,title,value,sub) in enumerate([
+        (purple,"BEST MONTH",calendar.month_abbr[best] if total else "—",f"{peak} contributions"),
+        (orange,"TOP WEEKDAY",weekday if total else "—",f"{frequency} contributions"),
+        (blue,"STARS",stars,f"{len(repos)} public repos")]):
+        x=30+i*320
+        c="#ffffff" if i==2 else ink
+        rect(x,380,300,190,color)
+        label(x+20,425,title,22,c)
+        label(x+20,505,value,58,c)
+        label(x+20,545,sub,20,c)
+    label(30,620,"PRIMARY LANGUAGES BY REPOSITORY",24,white)
+    x=30
+    colors=[lime,pink,purple,orange,"#b8bcc5"]
+    for (name,n),color in zip(top,colors):
+        w=940*n/max(classified,1)
+        rect(x,650,w,28,color,0)
+        x+=w
+    for i,((name,n),color) in enumerate(zip(top,colors)):
+        x=30+(i%3)*320
+        y=720+(i//3)*36
+        rect(x,y-16,16,16,color,3)
+        label(x+24,y,f"{name} ({n})",20,white)
+    label(30,820,f"Jan 1 – {until:%b %d, %Y} · GitHub API",19,white)
+    save("activity",850)
+
+
+for theme in ("dark","light"):
+    render(theme)
+
 readme = Path("README.md")
 text = readme.read_text()
 summary = (
@@ -220,18 +167,16 @@ summary = (
     + ", ".join(legend)
     + "."
 )
-for name, alt in [
-    ("activity", summary),
-    (
-        "cover",
-        f"Limhai’s {until.year} GitHub Wrapped. I’m Limhai, a third-year Computer Science student interested in web development.",
-    ),
-]:
-    text, changes = re.subn(
-        r'(<img src="./assets/' + name + r'.png"[^>]* alt=")[^"]*"',
-        lambda m: m[1] + html.escape(alt) + '"',
-        text,
+for name, alt in [("activity", summary), ("cover", f"Limhai’s {until.year} GitHub Wrapped.")]:
+    picture = (
+        f'<picture>\n'
+        f'  <source media="(prefers-color-scheme: dark)" srcset="./assets/{name}-dark.svg">\n'
+        f'  <source media="(prefers-color-scheme: light)" srcset="./assets/{name}-light.svg">\n'
+        f'  <img src="./assets/{name}-dark.svg" width="100%" alt="{html.escape(alt)}">\n'
+        f'</picture>'
     )
+    pattern = r'<picture>\s*<source[^>]*srcset="./assets/' + name + r'-dark\.svg"[\s\S]*?</picture>|<img src="./assets/' + name + r'\.png"[^>]*>'
+    text, changes = re.subn(pattern, lambda m: picture, text)
     if changes != 1:
         raise ValueError("Missing or duplicate image: " + name)
 readme.write_text(text)
@@ -268,7 +213,7 @@ lines = [
     "**Languages across my repos:** "
     + " · ".join(f"{name} ({n})" for name, n in top),
     "",
-    f"<sub>Jan 1 – {until:%b %d, %Y} · pulled from my public GitHub activity, updated daily.</sub>",
+    f"<sub>Jan 1 – {until:%b %d, %Y} · pulled from my public GitHub activity, refreshed automatically.</sub>",
     "</details>",
 ]
 text, changes = re.subn(
