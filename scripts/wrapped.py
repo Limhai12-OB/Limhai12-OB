@@ -37,7 +37,7 @@ first = until.replace(month=1, day=1)
 query = """query($login:String!, $from:DateTime!, $to:DateTime!) {
   user(login:$login) {
     contributionsCollection(from:$from,to:$to) {
-      contributionCalendar { weeks { contributionDays { date contributionCount } } }
+      contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
     }
   }
 }"""
@@ -46,7 +46,8 @@ result = fetch("https://api.github.com/graphql", {"query": query, "variables": {
     "to": until.isoformat() + "T23:59:59Z"}})
 if result.get("errors"):
     raise ValueError("GitHub GraphQL contribution query failed")
-weeks = result["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+calendar_data = result["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+weeks = calendar_data["weeks"]
 counts = {dt.date.fromisoformat(d["date"]): d["contributionCount"]
           for w in weeks for d in w["contributionDays"]}
 months = Counter()
@@ -64,6 +65,9 @@ for offset in range((until - first).days + 1):
         longest = run
         span = f"{d - dt.timedelta(days=run - 1):%b %d} – {d:%b %d}".upper()
 total = sum(months.values())
+if total != calendar_data["totalContributions"]:
+    raise ValueError("Contribution calendar total does not match daily counts")
+print(f"Validated API-visible contributions: {first} to {until}: {total}")
 best, peak = months.most_common(1)[0]
 weekday, frequency = week.most_common(1)[0]
 repos = {}
@@ -76,14 +80,18 @@ while True:
         )
     )
     for repo in batch:
-        repos[repo["id"]] = repo
+        if not repo["private"]:
+            repos[repo["id"]] = repo
     if len(batch) < 100:
         break
     page += 1
 if not repos:
     raise ValueError("Empty repository list")
 stars = sum(r["stargazers_count"] for r in repos.values())
-languages = Counter(r["language"] for r in repos.values() if r["language"])
+languages = Counter()
+for repo in repos.values():
+    if not repo["fork"]:
+        languages.update(fetch(repo["languages_url"]))
 classified = sum(languages.values())
 top = languages.most_common(4)
 other = classified - sum(n for _, n in top)
@@ -93,7 +101,7 @@ print(until, total, longest, stars, top)
 # Native SVG rendering: no raster images or external fonts.
 bg, white, lime, pink, blue, purple, orange = (
     "#101112", "#fafaf6", "#deff26", "#ff69a5", "#2514f5", "#c7baff", "#ff6028")
-legend = [f"{name} {n}" for name, n in top]
+legend = [f"{name} {100*n/max(classified,1):.1f}%" for name, n in top]
 
 
 def render(theme):
@@ -117,11 +125,13 @@ def render(theme):
     label(40,270,f"{until.year} Wrapped",90,white)
     label(40,335,"Computer Science student · Web development",25,white)
     rect(820,45,140,140,lime,70)
+    rect(790,200,170,120,pink,30)
+    rect(745,125,90,90,blue,18)
     save("cover",380)
-    rect(0,0,1000,850,bg,28)
+    rect(0,0,1000,1040,bg,28)
     rect(30,30,590,330,lime)
     rect(640,30,330,330,pink)
-    label(55,75,"CONTRIBUTIONS")
+    label(55,75,"API-VISIBLE CONTRIBUTIONS",20)
     label(55,185,f"{total:,}",100)
     for i in range(12):
         h = 100 * months[i+1] / max(peak,1)
@@ -141,7 +151,7 @@ def render(theme):
         label(x+20,425,title,22,c)
         label(x+20,505,value,58,c)
         label(x+20,545,sub,20,c)
-    label(30,620,"PRIMARY LANGUAGES BY REPOSITORY",24,white)
+    label(30,620,"LANGUAGE BYTES · PUBLIC NON-FORK REPOS",24,white)
     x=30
     colors=[lime,pink,purple,orange,"#b8bcc5"]
     for (name,n),color in zip(top,colors):
@@ -152,9 +162,18 @@ def render(theme):
         x=30+(i%3)*320
         y=720+(i//3)*36
         rect(x,y-16,16,16,color,3)
-        label(x+24,y,f"{name} ({n})",20,white)
-    label(30,820,f"Jan 1 – {until:%b %d, %Y} · GitHub API",19,white)
-    save("activity",850)
+        label(x+24,y,f"{name} ({100*n/max(classified,1):.1f}%)",20,white)
+    label(30,810,"DAILY CONTRIBUTION HEATMAP",24,white)
+    origin = first - dt.timedelta(days=(first.weekday()+1)%7)
+    maximum = max(counts.values(), default=0)
+    for d,n in sorted(counts.items()):
+        if not first <= d <= until:
+            continue
+        offset = (d-origin).days
+        shade = "#55585b" if not n else ["#47652c","#719d32","#a5c928",lime][min(3, int(4*n/max(maximum,1)))]
+        rect(30+(offset//7)*17.5,830+(offset%7)*17,14,14,shade,3)
+    label(30,990,f"Jan 1 – {until:%b %d, %Y} UTC · API-visible activity",19,white)
+    save("activity",1040)
 
 
 for theme in ("dark","light"):
@@ -210,10 +229,10 @@ lines = [
     "| " + " | ".join(":-:" for _ in month_range) + " |",
     "| " + " | ".join(f"{months[m]:,}" for m in month_range) + " |",
     "",
-    "**Languages across my repos:** "
-    + " · ".join(f"{name} ({n})" for name, n in top),
+    "**Language bytes across public non-fork repos:** "
+    + " · ".join(f"{name} ({100*n/max(classified,1):.1f}%)" for name, n in top),
     "",
-    f"<sub>Jan 1 – {until:%b %d, %Y} · pulled from my public GitHub activity, refreshed automatically.</sub>",
+    f"<sub>Jan 1 – {until:%b %d, %Y} · API-visible activity through the last completed UTC day; may differ from the signed-in GitHub calendar. Refreshed automatically.</sub>",
     "</details>",
 ]
 text, changes = re.subn(
