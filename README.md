@@ -17,7 +17,7 @@
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg">
-  <img src="./assets/activity-dark.svg" width="100%" alt="Jan 1 through Dec 23, 2026. 673 contributions. Longest streak in this period: 9 days. 6 stars across 50 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 7, Other 7.">
+  <img src="./assets/activity-dark.svg" width="100%" alt="Jan 1 through Dec 23, 2026. 673 contributions. Longest streak in this period: 9 days. 6 stars across 50 public repositories. Primary languages: TypeScript 47.8%, Java 33.6%, Python 6.0%, JavaScript 5.4%, Other 7.2%.">
 </picture>
 </p>
 
@@ -33,9 +33,9 @@
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | 5 | 6 | 43 | 28 | 23 | 0 | 1 | 41 | 52 | 47 | 125 | 302 |
 
-**Languages across my repos:** TypeScript (12) · Java (11) · JavaScript (10) · Python (7) · Other (7)
+**Language bytes across public non-fork repos:** TypeScript (47.8%) · Java (33.6%) · Python (6.0%) · JavaScript (5.4%) · Other (7.2%)
 
-<sub>Jan 1 – Dec 23, 2026 · pulled from my public GitHub activity, refreshed automatically.</sub>
+<sub>Jan 1 – Dec 23, 2026 · API-visible activity through the last completed UTC day; may differ from the signed-in GitHub calendar. Refreshed automatically.</sub>
 </details>
 <!-- WRAPPED:END -->
 
