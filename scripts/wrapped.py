@@ -1,5 +1,6 @@
 """Run from the profile repo root. Use only publicly visible GitHub data."""
 
+import utils.session
 import datetime as dt
 import calendar
 import html
