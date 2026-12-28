@@ -17,7 +17,7 @@
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg">
-  <img src="./assets/activity-dark.svg" width="100%" alt="Jan 1 through Dec 26, 2026. 938 contributions. Longest streak in this period: 17 days. 6 stars across 51 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 7, Other 8.">
+  <img src="./assets/activity-dark.svg" width="100%" alt="Jan 1 through Dec 27, 2026. 940 contributions. Longest streak in this period: 17 days. 6 stars across 51 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 7, Other 8.">
 </picture>
 </p>
 
@@ -27,15 +27,15 @@
 
 | Contributions | Longest streak | Best month | Top weekday | Stars | Public repos |
 | :-: | :-: | :-: | :-: | :-: | :-: |
-| **938** | **17 days**<br><sub>Nov 16 – Dec 02</sub> | **Dec**<br><sub>406 contributions</sub> | **Sunday**<br><sub>185 contributions</sub> | **6** | **51** |
+| **940** | **17 days**<br><sub>Nov 16 – Dec 02</sub> | **Dec**<br><sub>408 contributions</sub> | **Sunday**<br><sub>185 contributions</sub> | **6** | **51** |
 
 | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| 10 | 6 | 51 | 36 | 23 | 34 | 5 | 41 | 54 | 48 | 224 | 406 |
+| 10 | 6 | 51 | 36 | 23 | 34 | 5 | 41 | 54 | 48 | 224 | 408 |
 
 **Languages across my repos:** TypeScript (12) · Java (11) · JavaScript (10) · Python (7) · Other (8)
 
-<sub>Jan 1 – Dec 26, 2026 · pulled from my public GitHub activity, refreshed automatically.</sub>
+<sub>Jan 1 – Dec 27, 2026 · pulled from my public GitHub activity, refreshed automatically.</sub>
 </details>
 <!-- WRAPPED:END -->
 
