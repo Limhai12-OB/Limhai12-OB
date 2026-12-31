@@ -17,7 +17,7 @@
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg">
-  <img src="./assets/activity-dark.svg" width="100%" alt="Jan 1 through Dec 29, 2026. 958 contributions. Longest streak in this period: 17 days. 6 stars across 52 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 8, Other 8.">
+  <img src="./assets/activity-dark.svg" width="100%" alt="Jan 1 through Dec 30, 2026. 958 contributions. Longest streak in this period: 17 days. 6 stars across 52 public repositories. Primary languages: TypeScript 12, Java 11, JavaScript 10, Python 8, Other 8.">
 </picture>
 </p>
 
@@ -35,7 +35,7 @@
 
 **Languages across my repos:** TypeScript (12) · Java (11) · JavaScript (10) · Python (8) · Other (8)
 
-<sub>Jan 1 – Dec 29, 2026 · pulled from my public GitHub activity, refreshed automatically.</sub>
+<sub>Jan 1 – Dec 30, 2026 · pulled from my public GitHub activity, refreshed automatically.</sub>
 </details>
 <!-- WRAPPED:END -->
 
